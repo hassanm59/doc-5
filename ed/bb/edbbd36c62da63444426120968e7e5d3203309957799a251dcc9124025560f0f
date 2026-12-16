@@ -1,0 +1,50 @@
+---
+tags: "Getting Started"
+title: "👋 Welcome to Hyperswitch API Reference"
+sidebarTitle: "Introduction"
+stoplight-id: "3lmsk7ocvq21v"
+---
+
+Hyperswitch provides a collection of APIs that enable you to process and manage payments. Our APIs accept and return JSON in the HTTP body and return standard HTTP response codes. You can consume the APIs directly using your favorite HTTP/REST library.
+
+<CardGroup cols={2}>
+  <Card title="Try a Payment" icon="money-bill" horizontal={false} href="/v1/payments/payments--create?playground=open">
+    Create your first payment using Hyperswitch APIs.
+  </Card>
+  <Card title="Payment Flows" icon="receipt" horizontal={false} href="/v1/payments/payment--flows">
+    Discover how to process one-time and recurring payments, save payment methods, and more.
+  </Card>
+  <Card title="Save a payment method" icon="vault" iconType="regular" horizontal={false} href="/v1/payment-methods/paymentmethods--create">
+    Save customer payment methods securely for future transactions
+  </Card>
+  <Card title="Self Hosted?" icon="circle-down" horizontal={false} href="/v1/organization/organization--create">
+    Host Hyperswitch on-premise? Utilize our full API suite.
+  </Card>
+</CardGroup>
+
+## Environment
+
+We have a testing environment referred to <Tooltip tip="Testing environment!">"sandbox</Tooltip>," which you can set up to test API calls without affecting production data. You can sign up on our Dashboard to get API keys to access Hyperswitch API.
+
+Use the following base URLs when making requests to the APIs:
+
+| Environment | Base URL                       |
+| ----------- | ------------------------------ |
+| Sandbox     | https://sandbox.hyperswitch.io |
+| Production  | https://api.hyperswitch.io     |
+
+<Note>
+  If you **do not hold a PCI certification** to collect and store card data on your servers, we recommend using [**Unified Checkout**](https://docs.hyperswitch.io/integration-guide/payment-suite/payment-method-card/web) to accept card information from users.
+</Note>
+
+## Authentication and API keys
+
+Hyperswitch authenticates your API requests with your account's keys. See [Authentication](/essentials/authentication) for the key types and the header each one uses.
+
+<Check>
+  [Postman Collection](https://www.postman.com/hyperswitch/workspace/hyperswitch-development/collection/25176162-630b5353-7002-44d1-8ba1-ead6c230f2e3)
+</Check>
+
+## Payment statuses and redirects
+
+For the statuses a payment moves through, see [Payment Flows](/v1/payments/payment--flows#payment-status-lifecycle). For the parameters Hyperswitch adds to your return URL, see [The Return URL](/v1/payments/payment--flows#the-return-url).

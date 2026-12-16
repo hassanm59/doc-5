@@ -1,0 +1,40 @@
+---
+title: Rate Limits
+---
+
+The Hyperswitch API has multiple checks in place to enhance its stability when faced with sudden surges of incoming traffic. Merchants who send numerous requests in rapid succession could encounter error responses indicated by the status code 429.
+
+<Warning>
+  The default rate limit for all Hyperswitch APIs is **80 requests per second**.
+  Reach out to biz@hyperswitch.io if you have a requirement for higher limits.
+</Warning>
+
+## How to handle rate limits
+
+Effectively handling rate limit 429 errors is crucial for maintaining a seamless user experience.
+
+- Implement retry mechanisms with progressively increasing intervals to avoid overwhelming the system with repeated requests.
+- To proactively manage these errors, monitoring tools can help track usage patterns and provide insights for adjusting rate limits as necessary.
+- Ultimately, a well-orchestrated strategy for managing 429 errors not only prevents disruption but also fosters positive user engagement by transparently addressing limitations and promoting responsible API usage.
+
+## Unverified webhooks
+
+When enabled, incoming webhooks whose source verification fails are rate limited for each merchant, profile and merchant connector account. When a limit is reached, the webhook is rejected with `429` `WE_07`: "Too many unverified webhooks received". Verified webhooks don't count toward this limit, so setting up webhook source verification for your connectors avoids it.
+
+## Understanding API locking
+
+A `422` error with code `HE_00` can be caused by API locking rather than rate limiting.
+
+Hyperswitch locks an object, such as a payment, during some operations so that concurrent requests can't change it at the same time and leave it in an inconsistent state. If another request or a Hyperswitch process holds the lock, the request waits and retries for a short time. If the object is still locked after that, the request fails with:
+
+```json
+{
+  "error": {
+    "type": "invalid_request",
+    "message": "There was an issue processing the webhook body",
+    "code": "HE_00"
+  }
+}
+```
+
+The message refers to a webhook body for every API, not only webhooks. Retry the request after a short delay.
